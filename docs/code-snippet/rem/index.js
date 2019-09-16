@@ -34,7 +34,7 @@
      * 设置 body 元素的 font-size（以便继承 font-size）
      */
     function setBodyFontSize() {
-        document.body.style.fontSize = '12px';
+        document.body.style.fontSize = '14px';
     }
 
     /**
