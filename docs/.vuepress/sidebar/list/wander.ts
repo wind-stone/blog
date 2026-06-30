@@ -15,11 +15,6 @@ export default {
             ],
         },
         {
-            text: '投资理财',
-            prefix: '/wander/investment',
-            children: ['stocks'],
-        },
-        {
             text: '汽车',
             prefix: '/wander/cars',
             children: ['bmw-x3-maintenances'],
@@ -37,6 +32,11 @@ export default {
             text: 'AI',
             prefix: '/wander/ai',
             children: [''],
+        },
+        {
+            text: '股票',
+            prefix: '/wander/stock',
+            children: ['stocks-knowledge'],
         },
     ],
 };
