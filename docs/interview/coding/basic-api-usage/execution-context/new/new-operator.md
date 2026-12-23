@@ -49,7 +49,7 @@ undefined
 
 （不需要兼容`class`，因为`class`在 ECMA 规范中未实现`[[Call]]`）
 
-参考答案：[风动之石的博客 - new 操作符](https://blog.windstone.cc/es6/polyfill/object/new.html)
+参考答案：[风动之石的博客 - new 操作符](https://blog.windstone.work/es6/polyfill/object/new.html)
 
 ```js
 function newOperator(Constructor){

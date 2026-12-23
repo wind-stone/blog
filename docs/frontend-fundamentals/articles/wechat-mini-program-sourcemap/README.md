@@ -158,7 +158,7 @@ originalPositionFor(出错的行，出错的列)
 
 为了解决这个问题，我开发了一键解析 Source Map 的服务，可以一次性将错误堆栈里的所有报错信息全都解析出来。我们只需将整个 Source Map 压缩包上传，输入完整的错误堆栈日志，即可一键解析。
 
-服务地址：[微信小程序 Source Map 一键解析服务](https://blog.windstone.cc/tools/wechat-mini-program-sourcemap)
+服务地址：[微信小程序 Source Map 一键解析服务](https://blog.windstone.work/tools/wechat-mini-program-sourcemap)
 
 ![上传 Source Map 压缩包进行一键解析](./images/upload-zip-parse.png)
 

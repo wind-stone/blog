@@ -30,7 +30,7 @@ export default defineUserConfig({
     ],
 
     theme: hopeTheme({
-        hostname: 'https://blog.windstone.cc',
+        hostname: 'https://blog.windstone.work',
         logo: '/images/logo.png',
         navbar,
         sidebar,

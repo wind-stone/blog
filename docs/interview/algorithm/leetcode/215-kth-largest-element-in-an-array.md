@@ -11,7 +11,7 @@
 - 时间复杂度 `O(nlogn)`
 - 空间复杂度 `O(logn)`
 
-方法二：基于堆排序的选择算法，[风动之石的博客 - 堆](https://blog.windstone.cc/interview/data-structure/heap/)
+方法二：基于堆排序的选择算法，[风动之石的博客 - 堆](https://blog.windstone.work/interview/data-structure/heap/)
 
 ```js
 function TopK(array, maxIndex) {

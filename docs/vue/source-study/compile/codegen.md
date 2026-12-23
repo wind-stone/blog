@@ -193,7 +193,7 @@ function genComponent (
 
 `genData`函数是将 AST 节点上的所有数据转成数据对象的字符串形式。
 
-转换之前，AST 节点的数据结构可参见[创建 AST - AST 所有属性](https://blog.windstone.cc/vue/source-study/compile/parse.html#ast-%E6%89%80%E6%9C%89%E5%B1%9E%E6%80%A7)
+转换之前，AST 节点的数据结构可参见[创建 AST - AST 所有属性](https://blog.windstone.work/vue/source-study/compile/parse.html#ast-%E6%89%80%E6%9C%89%E5%B1%9E%E6%80%A7)
 
 转换之后，数据对象的数据结构可见[渲染函数 & JSX - 深入 data 对象](https://cn.vuejs.org/v2/guide/render-function.html?#%E6%B7%B1%E5%85%A5-data-%E5%AF%B9%E8%B1%A1)
 
@@ -362,9 +362,9 @@ export function initRender (vm: Component) {
 }
 ```
 
-注意，`_c`函数与[渲染函数 & JSX - createElement 参数](https://cn.vuejs.org/v2/guide/render-function.html?#createElement-%E5%8F%82%E6%95%B0)略微不同，不同的地方是传给`createElement`函数的第 5 个参数，该参数表示是否要始终对子节点数组进行规范化处理，针对用户编写的`render`函数该参数为`true`，而对从模板生成的`render`函数该参数为`false`，详见[创建 VNode Tree - 规范化子 VNode](https://blog.windstone.cc/vue/source-study/vdom/vnode-tree-create.html#%E8%A7%84%E8%8C%83%E5%8C%96%E5%AD%90-vnode)。
+注意，`_c`函数与[渲染函数 & JSX - createElement 参数](https://cn.vuejs.org/v2/guide/render-function.html?#createElement-%E5%8F%82%E6%95%B0)略微不同，不同的地方是传给`createElement`函数的第 5 个参数，该参数表示是否要始终对子节点数组进行规范化处理，针对用户编写的`render`函数该参数为`true`，而对从模板生成的`render`函数该参数为`false`，详见[创建 VNode Tree - 规范化子 VNode](https://blog.windstone.work/vue/source-study/vdom/vnode-tree-create.html#%E8%A7%84%E8%8C%83%E5%8C%96%E5%AD%90-vnode)。
 
-关于`createElement`函数如何创建 VNode，可查看[创建 VNode Tree](https://blog.windstone.cc/vue/source-study/vdom/vnode-tree-create.html)。
+关于`createElement`函数如何创建 VNode，可查看[创建 VNode Tree](https://blog.windstone.work/vue/source-study/vdom/vnode-tree-create.html)。
 
 ### genElement 函数的预处理
 
