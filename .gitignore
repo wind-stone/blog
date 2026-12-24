@@ -3,3 +3,6 @@ docs/.vuepress/dist
 .temp
 .cache
 temporary/*
+
+/apps/llm/ai-chat-js/.env
+/apps/llm/ai-chat-py/.env
