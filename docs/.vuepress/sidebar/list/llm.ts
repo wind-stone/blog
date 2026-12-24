@@ -2,21 +2,32 @@ export default {
     // 大模型
     '/llm': [
         {
+            text: '大模型',
+            prefix: '/llm',
+            children: ['good-articles'],
+        },
+        {
             text: 'claude code',
             prefix: '/llm/claude-code',
             children: [
                 'best-practices',
                 {
                     text: '命令',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'commands',
                     children: ['compact'],
                 },
                 {
                     text: 'Features',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'features',
                     children: ['sub-agents'],
+                },
+                {
+                    text: 'Skills',
+                    collapsible: false,
+                    prefix: 'skills',
+                    children: [''],
                 },
             ],
         },
@@ -26,7 +37,7 @@ export default {
             children: [
                 {
                     text: 'MCP',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'mcp',
                     children: ['models-private-function-calling', 'mcp-process'],
                 },
@@ -40,7 +51,7 @@ export default {
             children: [
                 {
                     text: '前端技术选型',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'frontend-skills-stack',
                     children: ['sse', 'markdown'],
                 },
@@ -50,13 +61,13 @@ export default {
                 'rag-integration',
                 {
                     text: '前端实现效果',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'effects',
                     children: ['sse-printer-effect/'],
                 },
                 {
                     text: '前端性能优化',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'performance',
                     children: ['fast-rendering'],
                 },
@@ -68,7 +79,7 @@ export default {
             children: [
                 {
                     text: '结构化输出',
-                    collapsable: false,
+                    collapsible: false,
                     prefix: 'structured-output',
                     children: [
                         '',
