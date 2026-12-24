@@ -4,7 +4,7 @@ const app = express();
 
 // 配置选项（生产环境建议明确指定 origin）
 const corsOptions = {
-    origin: 'http://localhost:8080', // 允许的域名
+    origin: ['http://127.0.0.1:8080', 'http://localhost:8080'],
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // 允许的方法
     allowedHeaders: ['Content-Type', 'Authorization'], // 允许的请求头
     credentials: true, // 允许携带 Cookie
@@ -60,6 +60,6 @@ app.post('/sse', (req, res) => {
     res.write(':ok\n\n');
 });
 
-app.listen(3000, () => {
-    console.log('SSE 服务启动：http://localhost:3000/sse');
+app.listen(3000, '127.0.0.1', () => {
+    console.log('SSE 服务启动：http://127.0.0.1:3000/sse');
 });

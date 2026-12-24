@@ -1,5 +1,6 @@
 import Cookies from 'js-cookie';
-import type { CookieAttributes } from 'js-cookie';
+
+type CookieAttributes = Parameters<typeof Cookies.set>[2];
 
 export const getCookie = (key: string) => {
   return Cookies.get(key) || '';

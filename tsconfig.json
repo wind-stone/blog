@@ -8,10 +8,9 @@
         "esModuleInterop": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
-        "baseUrl": ".",
         "paths": {
-            "@source/*": ["src/*"],
-            "@components/*": ["src/components/*"]
+            "@source/*": ["./src/*"],
+            "@components/*": ["./src/components/*"]
         }
     },
     "include": [

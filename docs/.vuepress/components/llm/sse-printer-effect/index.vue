@@ -31,7 +31,7 @@ const handleClick = async () => {
     // 注意：想要看到效果，先启动同目录下的 nodejs-backend 项目，进入项目后执行 node index.js
 
     try {
-        const response = await fetch('http://localhost:3000/sse', {
+        const response = await fetch('http://127.0.0.1:3000/sse', {
             method: 'POST',
             mode: 'cors',
             body: JSON.stringify({ query: query.value }),
