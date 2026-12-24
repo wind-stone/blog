@@ -1,5 +1,4 @@
 <div>
-    <!-- <vue-banner :banners="banners"></vue-banner> -->
     <div>
         <p class="doc-desc">3 个豆腐块 & 传入 keys</p>
         <vue-tofu :contents="data3" :keys="keys"></vue-tofu>

@@ -5,6 +5,7 @@
     >
         <li
             v-for="(item, index) in contents"
+            :key="index"
             class="tofu-item"
         >
             <a
@@ -12,15 +13,15 @@
                 class="tofu-link"
             >
                 <div class="tofu-title-ctn">
-                    <div class="tofu-maintitle">{{ item[keys.masterTitle] | titleCut(6) }}</div>
-                    <div class="tofu-subtitle">{{ item[keys.slaveTitle] | titleCut(8) }}</div>
+                    <div class="tofu-maintitle">{{ titleCut(item[keys.masterTitle], 6) }}</div>
+                    <div class="tofu-subtitle">{{ titleCut(item[keys.slaveTitle], 8) }}</div>
                 </div>
                 <div class="tofu-img-ctn">
                     <img
                         v-if="item[keys.imageUrlLarge]"
                         :src="item[keys.imageUrlLarge]"
                         class="tofu-img"
-                    >
+                    />
                 </div>
             </a>
         </li>
@@ -30,14 +31,6 @@
 <script>
 import './rem';
 export default {
-
-    // 过滤器，待删除
-    filters: {
-        titleCut: function (value, num) {
-            return value.substring(0, num);
-        }
-    },
-
     // 指令，待删除
     directives: {
         addlog: function () {
@@ -46,6 +39,8 @@ export default {
     },
     props: {
         contents: {
+            type: Array,
+            default: () => [],
             validator: function (arr) {
                 if(arr && arr.length > 8){
                     arr = arr.slice(0,8);
@@ -68,16 +63,23 @@ export default {
         },
         titlecolor: {
             type: Object,
-            required: false
+            default: null,
         },
-        maintitle: 
+        maintitle: {
+            type: String,
+            default: '',
+        },
     },
     computed:{
         len () {
             return this.contents && this.contents.length;
         }
-    }
-
+    },
+    methods: {
+        titleCut(value, length) {
+            return (value || '').substring(0, length);
+        },
+    },
 };
 </script>
 

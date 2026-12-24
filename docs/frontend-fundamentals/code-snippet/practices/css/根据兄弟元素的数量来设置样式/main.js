@@ -1,13 +1,12 @@
 import Vue from 'vue';
-import VueTofu from './components/vue-tofu';
+import VueTofu from './index.vue';
 
 Vue.config.productionTip = false;
 
 new Vue({
     el: '#app',
-    template: require('./main.html.tpl'),
-    components: { VueBanner, VueTofu },
-    data () {
+    components: { VueTofu },
+    data() {
         return {
             data3: [
                 {
@@ -207,6 +206,14 @@ new Vue({
                     'imageUrlTiny': '/images/logo.png',
                     'slaveTitle': '维修50减4'
                 },
+                {
+                    'masterTitle': '汽车维6',
+                    'linkUrl': 'xxx',
+                    'imageUrlLarge': 'xxx',
+                    'imageUrlMiddle': 'xxx',
+                    'imageUrlTiny': '/images/logo.png',
+                    'slaveTitle': '维修50减4'
+                },
             ],
             data8: [
                 {
@@ -282,5 +289,6 @@ new Vue({
                 slaveTitle: 'slave_title'
             }
         };
-    }
+    },
+    template: require('./main.html.tpl'),
 });
