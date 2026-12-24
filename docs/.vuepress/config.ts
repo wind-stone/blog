@@ -22,39 +22,46 @@ export default defineUserConfig({
         ],
     ],
 
-    theme: hopeTheme({
-        hostname: 'https://blog.windstone.work',
-        logo: '/images/logo.png',
-        navbar,
-        sidebar,
-        lastUpdated: false,
-        contributors: false,
-        markdown: {
-            figure: true,
-            imgLazyload: true,
-            imgMark: false,
-            imgSize: true,
-            math: { type: 'mathjax' },
-        },
-        plugins: {
-            icon: false, // 未使用图标插件，避免每页从 CDN 加载 Iconify
-            search: { maxSuggestions: 10 },
-            watermark: {
-                enabled: true,
-                watermarkOptions: {
-                    content: '风动之石的博客',
-                    globalAlpha: 0.1,
+    theme: hopeTheme(
+        {
+            hostname: 'https://blog.windstone.work',
+            logo: '/images/logo.png',
+            navbar,
+            sidebar,
+            lastUpdated: false,
+            contributors: false,
+            markdown: {
+                figure: true,
+                imgLazyload: true,
+                imgMark: false,
+                imgSize: true,
+                math: { type: 'mathjax' },
+            },
+            plugins: {
+                icon: false, // 未使用图标插件，避免每页从 CDN 加载 Iconify
+                search: { maxSuggestions: 10 },
+                watermark: {
+                    enabled: true,
+                    watermarkOptions: {
+                        content: '风动之石的博客',
+                        globalAlpha: 0.1,
+                    },
                 },
+                photoSwipe: true,
+                copyright: {
+                    global: true,
+                    author: '风动之石',
+                    triggerLength: 10,
+                },
+                copyCode: true,
             },
-            photoSwipe: true,
-            copyright: {
-                global: true,
-                author: '风动之石',
-                triggerLength: 10,
-            },
-            copyCode: true,
         },
-    }),
+        { custom: true }
+    ),
+
+    alias: {
+        '@theme-hope/components/info/DateInfo': path.resolve(__dirname, './theme/DateInfo.vue'),
+    },
 
     // 开发配置项
     host: '127.0.0.1',
