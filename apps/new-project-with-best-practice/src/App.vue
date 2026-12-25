@@ -7,26 +7,20 @@
 </template>
 
 <script setup lang="ts">
-import request from '@/libs/request';
+import request from '@/libs/request'
 
-(async function getSuccessData() {
-  const res = await request.get('/api/a');
-  console.log('+++ 请求成功：', res);
-})();
-
-(async function getFailedData() {
-  try {
-    const res = await request.post('/api/b');
-  } catch (err) {
-    console.log('+++ 请求失败', err);
-  }
-})()
+// 模拟接口只由 Vite 开发服务器提供。
+if (import.meta.env.DEV) {
+  const logFailure = (err: unknown) => console.log('+++ 请求失败', err)
+  request.get('/api/a').then(res => console.log('+++ 请求成功：', res), logFailure)
+  request.post('/api/b').catch(logFailure)
+}
 </script>
 
 <style lang="less" scoped>
 header {
   > img {
-    // 直接写 px，postcss-plugin-px2rem 会自动转成 rem
+    // PostCSS 会将大于等于 2px 的尺寸转成 rem
     width: 207px;
     height: 207px;
 

@@ -1,4 +1,4 @@
-import px2rem from 'postcss-plugin-px2rem';
+import px2rem from 'postcss-pxtorem';
 import safeParser from 'postcss-safe-parser';
 import FixflexBugs from 'postcss-flexbugs-fixes';
 import presetEnv from 'postcss-preset-env';
@@ -10,6 +10,7 @@ export default {
     presetEnv({ autoprefixer: {}, stage: 3 }),
     px2rem({
       rootValue: 100,
+      propList: ['*'],
       minPixelValue: 2
     }),
   ],
