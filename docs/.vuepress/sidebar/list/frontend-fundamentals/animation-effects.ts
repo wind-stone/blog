@@ -1,5 +1,3 @@
-import { text } from 'stream/consumers';
-
 export default {
     // CSS/JS 动画效果
     '/frontend-fundamentals/animation-effects/': [
@@ -9,7 +7,7 @@ export default {
         'gradient-shadows',
         {
             text: '文字效果',
-            collapsable: false,
+            collapsible: false,
             prefix: 'text-effects',
             children: ['overlap-text', 'title-animations'],
         },

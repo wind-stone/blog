@@ -1,0 +1,29 @@
+diff --git a/dist/node/index.js b/dist/node/index.js
+index 3538e33..9c9d4e1 100644
+--- a/dist/node/index.js
++++ b/dist/node/index.js
+@@ -3895,3 +3895,3 @@ const scrollBehaviorCode = `\
+     // site has replaced it with a custom one.
+-    const themeScrollBehavior = async (to, _from, savedPosition) => {
++    const themeScrollBehavior = async (to, from, savedPosition) => {
+       await scrollPromise.wait();
+@@ -3899,2 +3899,5 @@ const scrollBehaviorCode = `\
+       if (savedPosition) return savedPosition;
++      // VuePress handles same-page hash changes and respects withoutScrollRestoration
++      // for active-header-links. Let repeated clicks on the current anchor fall through.
++      if (to.path === from.path && to.hash !== from.hash) return false;
+       if (to.hash) return { el: to.hash };
+@@ -3948,8 +3951,10 @@ const scrollBehaviorCode = `\
+         // the previous scroll position. Ignore those updates until the
+-        // anchor has been restored.
++        // anchor has been restored. Back/forward navigations bypass these
++        // wrappers, so also guard hash updates while the old page leaves.
+         if (
+           method === "replace" &&
+-          pendingAnchor &&
+           location.path === currentRoute.value.path &&
+-          location.hash !== pendingAnchor
++          ((pendingAnchor && location.hash !== pendingAnchor) ||
++            (scrollPromise.wait() &&
++              location.fullPath.split("#")[0] === currentRoute.value.fullPath.split("#")[0]))
+         )

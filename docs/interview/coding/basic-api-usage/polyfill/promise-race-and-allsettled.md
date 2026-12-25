@@ -1,6 +1,6 @@
 # 【高级】实现 Promise.race/allSettled 方法的 polyfill
 
-参考：[风动之石的博客 - Promise.race](https://blog.windstone.work/es6/polyfill/promise/promise-race.html)
+参考：[风动之石的博客 - Promise.race](/frontend-fundamentals/es6/polyfill/promise/promise-race.md)
 
 减分项：
 
@@ -11,7 +11,7 @@
 
 - 考虑到传入对象是非Promise，对每一项遍历增加Promise.resolve包裹
 
-参考：[风动之石的博客 - Promise.allSettled](https://blog.windstone.work/es6/polyfill/promise/promise-allSettled.html)
+参考：[风动之石的博客 - Promise.allSettled](/frontend-fundamentals/es6/polyfill/promise/promise-allSettled.md)
 
 ```js
 // Promise.allSetted 说明
@@ -45,4 +45,4 @@
 
 ## 【高级】实现 String.prototype.padStart 方法的 polyfill
 
-参考：[风动之石的博客 - String.prototype.padStart](https://blog.windstone.work/es6/polyfill/string/padStart.html)
+参考：[风动之石的博客 - String.prototype.padStart](/frontend-fundamentals/es6/polyfill/string/padStart.md)

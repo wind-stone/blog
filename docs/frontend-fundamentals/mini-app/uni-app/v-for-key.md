@@ -6,6 +6,10 @@
 
 `uni-app`测试代码：
 
+::: code-tabs
+
+@tab Vue 源码
+
 ```vue
 <template>
     <ul class="list">
@@ -45,7 +49,7 @@ export default class Index extends Vue {
 </script>
 ```
 
-编译后的小程序`wxml`：
+@tab WXML
 
 ````wxml
 <view class="list _ul">
@@ -58,7 +62,7 @@ export default class Index extends Vue {
 </view>
 ````
 
-编译后的小程序`js`部分代码:
+@tab 编译后的 JS（节选）
 
 ```js
 var render = function() {
@@ -83,6 +87,8 @@ var render = function() {
   )
 }
 ```
+
+:::
 
 编译后的`wxml`里`item`对应的结构是
 
@@ -122,6 +128,10 @@ var render = function() {
 
 可以将`key`的取值也变成函数调用：
 
+::: code-tabs
+
+@tab Vue 源码
+
 ```vue
 <template>
     <ul class="list">
@@ -133,7 +143,7 @@ var render = function() {
 </template>
 ```
 
-编译后的小程序`wxml`：
+@tab WXML
 
 ```wxml
 <view class="list _ul">
@@ -146,7 +156,7 @@ var render = function() {
 </view>
 ```
 
-编译后的小程序`js`部分代码:
+@tab 编译后的 JS（节选）
 
 ```js
 var render = function() {
@@ -173,6 +183,8 @@ var render = function() {
   )
 }
 ```
+
+:::
 
 编译后的`wxml`里`item`对应的结构是
 

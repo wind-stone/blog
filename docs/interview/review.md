@@ -4,7 +4,7 @@
 
 ### scheduler
 
-[Vue - scheduler](https://blog.windstone.work/vue/source-study/observer/scheduler.html)
+[Vue - scheduler](/vue/source-study/observer/scheduler.md)
 
 ## 安全
 

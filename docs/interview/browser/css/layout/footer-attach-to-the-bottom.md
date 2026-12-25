@@ -11,7 +11,11 @@
 
 ## 参考答案
 
-### 方案一：min-height + absolute
+<span id="方案一-min-height-absolute"></span><span id="方案二-flexbox"></span><span id="方案三-min-height-calc"></span>
+
+::: code-tabs
+
+@tab absolute
 
 ```css
 html,
@@ -36,7 +40,7 @@ body {
 
 ```
 
-### 方案二：flexbox
+@tab Flexbox
 
 ```css
 html,
@@ -56,7 +60,7 @@ body {
 .footer {}
 ```
 
-### 方案三：min-height + calc
+@tab calc
 
 ```css
 html,
@@ -77,6 +81,8 @@ body {
   height: 100px;
 }
 ```
+
+:::
 
 参考：[CSS实现footer“吸底”效果](https://juejin.cn/post/6844903688469741576)
 

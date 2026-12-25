@@ -10,7 +10,11 @@
 
 因此，Vue 2 里使用`Vue.set`（`vm.$set`）和`Vue.delete`（`vm.$delete`）来解决前两个问题。
 
-以`vm.$set`为数组添加新元素为例：
+以监听 `array[0]` 为例，比较两个版本中依次向数组添加元素时的输出。
+
+::: code-tabs
+
+@tab Vue 2
 
 ```js
 export default {
@@ -50,9 +54,7 @@ export default {
 // ...
 ```
 
-可以看到，每当为`array`添加一个新的元素时，就会打印一次`re-calculate`，因为调用`vm.$set`为数组设置新元素会通知所有依赖`array`的 Watcher 进行重新计算。具体源码及分析可以查看[Vue 2.x 响应式原理 - 通知更新 - 引用类型](https://blog.windstone.work/vue/source-study/observer/notify-update.html#%E5%BC%95%E7%94%A8%E7%B1%BB%E5%9E%8B)
-
-但是在 Vue 3 里，基于 Proxy 实现的响应式不再有这些限制，当为数组添加新元素时，不会再通知依赖`array`的 Watcher 进行重新计算，因为每次只是为`array`添加新元素，而没有修改`array`的引用。（因为监听的是`array[0]`，只在`array[0]`变化时才会触发 Watcher 重新计算）
+@tab Vue 3
 
 ```js
 import { reactive } from '@vue/reactivity'
@@ -90,3 +92,9 @@ export default {
 // 2000ms 后，设置 data.array[3] = 0
 // ...
 ```
+
+:::
+
+在 Vue 2 里，每当为`array`添加一个新的元素时，就会打印一次`re-calculate`，因为调用`vm.$set`为数组设置新元素会通知所有依赖`array`的 Watcher 进行重新计算。具体源码及分析可以查看[Vue 2.x 响应式原理 - 通知更新 - 引用类型](/vue/source-study/observer/notify-update.md#引用类型)
+
+但是在 Vue 3 里，基于 Proxy 实现的响应式不再有这些限制，当为数组添加新元素时，不会再通知依赖`array`的 Watcher 进行重新计算，因为每次只是为`array`添加新元素，而没有修改`array`的引用。（因为监听的是`array[0]`，只在`array[0]`变化时才会触发 Watcher 重新计算）

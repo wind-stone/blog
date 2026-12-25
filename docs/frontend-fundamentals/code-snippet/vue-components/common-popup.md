@@ -62,10 +62,16 @@ PS：请在手机端打开该页面进行体验
 
 ## 代码
 
-### 调用示例
+<span id="调用示例"></span><span id="组件源码"></span>
+
+::: code-tabs
+
+@tab 调用示例
 
 @[code vue](@components/code-snippet/vue-components/common-popup/example.vue)
 
-### 组件源码
+@tab 弹窗组件
 
 @[code vue](@components/code-snippet/vue-components/common-popup/index.vue)
+
+:::

@@ -6,6 +6,10 @@
 
 有一次在写代码时，我就遇到了这个疑惑。考虑如下代码（为了突出本文讨论的重点，我将原场景尽可能地简化）:
 
+::: code-tabs
+
+@tab store.js
+
 ```js
 // store.js
 import Vue from 'vue'
@@ -39,6 +43,8 @@ export default new Vuex.Store({
   }
 })
 ```
+
+@tab Vue 组件
 
 ```vue
 <template>
@@ -87,6 +93,8 @@ export default {
 }
 </script>
 ```
+
+:::
 
 用户点击按钮后，要获取到最新的活动状态，若获取失败则使用之前的状态，之后根据状态进行不同的业务逻辑处理。
 

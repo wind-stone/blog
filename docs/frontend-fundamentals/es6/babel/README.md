@@ -103,6 +103,10 @@ import "babel-polyfill";
 Babel 默认是将 ES6 规范的代码转化成 CommonJS 规范的代码
 （默认使用`transform-es2015-modules-commonjs`插件，通过别的插件也可以转换成其他规范的代码）。
 
+::: code-tabs
+
+@tab 转换前
+
 ```js
 // 转化前
 import { bar } from "./b";
@@ -112,6 +116,8 @@ export default {
   b: 2
 };
 ```
+
+@tab 转换后
 
 ```js
 // 转换后
@@ -129,9 +135,15 @@ exports.default = {
 };
 ```
 
+:::
+
 转化成 CommonJS 规范的代码里，都会在`exports`对象上添加`__esModule`属性，表明这个模块是经过 Babel 转码的符合 CommonJS 规范的模块。
 
 而`__esModule`这个属性的作用，就是在该模块被引用时，用以判断该模块是经过 Babel 转码的模块，还是普通的 CommonJS 模块。如果是普通的 CommonJS 模块，会进行对应的处理。
+
+::: code-tabs
+
+@tab 转换前
 
 ```js
 // 转换前
@@ -144,6 +156,8 @@ export default {
   bar: 2
 };
 ```
+
+@tab 转换后
 
 ```js
 // 转换后
@@ -193,6 +207,8 @@ exports.default = {
   bar: 2
 };
 ```
+
+:::
 
 ### 为什么可以用 CommonJS 的`require`去引用 ES6 的模块
 

@@ -59,7 +59,7 @@ CSRF 这个过程与 XSS 不一样，可以不需要 JavaScript 参与，当然�
 
 这一点非常关键，跨域发出的请求类似这样：
 
-```request
+```http
 GET /blog/del?id=1 HTTP/1.1
 Host: www.a.com
 User-Agent: Mozilla/5.0 (Windows NT 6.1; rv:5.0) Gecko/20100101 Firefox/5.0
@@ -70,7 +70,7 @@ Cookie:sid=0951abe6d508dab60357804519a61b999;JSESSIONID=abcTePo2Ori_k-pWt5net;
 
 而如果是目标网站 A，用户自己单击删除链接时发出的请求类似这样：
 
-```request
+```http
 GET /blog/del?id=1 HTTP/1.1
 Host: www.a.com
 User-Agent: Mozilla/5.0 (Windows NT 6.1; rv:5.0) Gecko/20100101 Firefox/5.0

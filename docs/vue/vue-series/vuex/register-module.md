@@ -15,6 +15,10 @@
 
 首先，我们通过简单的代码来描述以上所述的场景：
 
+::: code-tabs
+
+@tab store/index.js
+
 ```js
 // store/index.js
 import Vue from 'vue'
@@ -47,6 +51,8 @@ export default new Vuex.Store({
 })
 ```
 
+@tab App.vue
+
 ```js
 // App.vue
 <template>
@@ -78,6 +84,8 @@ export default new Vuex.Store({
 </style>
 ```
 
+@tab main.js
+
 ```js
 // main.js
 import Vue from 'vue'
@@ -91,6 +99,8 @@ new Vue({
   render: h => h(App)
 })
 ```
+
+:::
 
 ## 问题追踪
 

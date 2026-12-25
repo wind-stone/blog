@@ -20,7 +20,11 @@
 
 我们希望开关只捕获到那次最后的精准的状态切换。在 Javascript 中，针对那些频繁触发的事件，我们想在某个时间点上去执行我们的回调，而不是每次事件触发我们就执行回调。再简单一点的说，我们希望多次触发的相同事件的触发合并为一次触发（其实还是触发了好多次，只是我们只关注最后一次）。
 
-### 简单实现
+<span id="简单实现"></span>
+
+::: code-tabs
+
+@tab 简单实现
 
 ```js
 // 简单的防抖动函数
@@ -44,7 +48,17 @@ function debounce(func, wait) {
 };
 ```
 
-**不足**：
+@tab Underscore
+
+@[code js](./underscore-debounce.js)
+
+@tab Lodash
+
+@[code js](./lodash-debounce.js)
+
+:::
+
+**简单实现的不足**
 
 1. 回调函数`func`无法立即执行
 2. 若以小于`wait`的间隔持续调用`debounced`函数，`func`函数可能永远不会执行
@@ -59,8 +73,6 @@ function debounce(func, wait) {
 
 `immediate`这个参数是用来配置回调函数是在一个时间区间`wait`的最开始执行（`immediate`为`true`）还是最后执行（`immediate`为`false`）。如果`immediate`为`true`，则意味着这是一个同步的回调，可以使用`debounced`函数的返回值。
 
-@[code js](./underscore-debounce.js)
-
 完整源码：[github - underscore.debounce](https://github.com/jashkenas/underscore/blob/master/modules/debounce.js)
 
 ### lodash.debounce
@@ -70,9 +82,7 @@ function debounce(func, wait) {
 - `lodash.debounce`里使用`leading`/`trailing`选项代替了`immediate`参数，`leading`表示在`wait`时间开始时执行回调，`trailing`表示在`wait`时间结束后执行回调，可选择其中之一，也可以全部选择。
 - 增加`maxWait`选项，表示`func`可以延迟执行的最大时间，若超过了`maxWait`，则必须要执行回调函数`func`。
 
-@[code js](./lodash-debounce.js)
-
-以上源码里涉及到一些工具函数，完整源码地址详见: [lodash.debounce](https://github.com/lodash/lodash/blob/4.17.15/lodash.js#L10304)
+`lodash.debounce` 的源码里涉及到一些工具函数，完整源码地址详见: [lodash.debounce](https://github.com/lodash/lodash/blob/4.17.15/lodash.js#L10304)
 
 需要注意的是，调用`leadingEdge`函数检查`leading`选项时，即使`leading: true`并立即调用`func`函数，也会**设置一个定时器**去延迟`wait`时间调用`timerExpired`，而在`timerExpired`里会调用`trailingEdge`，在`trailingEdge`里会检查`lastArgs`的值来判断是否需要再次调用`func`函数：
 
@@ -128,7 +138,11 @@ setTimeout(() => {
 
 与防抖相比，节流最主要的不同在于，它保证在`wait`时间内至少执行一次我们希望触发的回调函数`func`。
 
-### 简单实现
+<span id="简单实现-1"></span>
+
+::: code-tabs
+
+@tab 简单实现
 
 ```js
 function throttle(func, wait) {
@@ -155,9 +169,17 @@ function throttle(func, wait) {
 };
 ```
 
-### underscore.throttle
+@tab Underscore
 
 @[code js](./underscore-throttle.js)
+
+@tab Lodash
+
+@[code js](./lodash-throttle.js)
+
+:::
+
+### underscore.throttle
 
 注意，若不显示指定`leading: false`，则`leading`默认为`true`。
 
@@ -192,8 +214,6 @@ function throttle(func, wait) {
 ### lodash.throttle
 
 `lodash.throttle`是基于`lodash.debounce`的简单封装。
-
-@[code js](./lodash-throttle.js)
 
 `lodash.throttle`的完整源码可见[_.throttle](https://github.com/lodash/lodash/blob/4.17.15/lodash.js#L10897)。
 

@@ -414,10 +414,16 @@ npm i @babel/runtime-corejs2 -S
 
 如下以`Array.from`静态方法为例，说明二者的差异。
 
+::: code-tabs
+
+@tab 原始代码
+
 ```js
 // Babel 编译前
 const a = Array.from([1])
 ```
+
+@tab polyfill
 
 ```js
 // Babel 编译后（使用 @babel/polyfill）
@@ -430,6 +436,8 @@ require("core-js/modules/es6.array.from");
 var a = Array.from([1]);
 ```
 
+@tab transform-runtime
+
 ```js
 // Babel 编译后（使用 @babel/plugin-transform-runtime）
 "use strict";
@@ -440,6 +448,8 @@ var _from = _interopRequireDefault(require("@babel/runtime-corejs2/core-js/array
 
 var a = (0, _from["default"])([1]);
 ```
+
+:::
 
 经过与`@babel/polyfill`对比可以发现，`@babel/plugin-transform-runtime`并没有改变原生的内置`Array.from`方法，而是创建了一个`_from`来模拟`Array.from`的功能，编译前代码里调用`Array.from`的地方会被编译成调用`_from`方法，这样做的好处显而易见：不会污染`Array`上的静态方法`from`。`@babel/plugin-transform-runtime`提供的`runtime`形式的`polyfill`都是这种形式。
 

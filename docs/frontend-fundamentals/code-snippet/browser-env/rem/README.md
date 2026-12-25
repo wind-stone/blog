@@ -23,9 +23,17 @@ import rem from './rem';
 }
 ```
 
+::: code-tabs
+
+@tab index.js
+
 @[code js](./index.js)
 
+@tab index.less
+
 @[code less](./index.less)
+
+:::
 
 ## Android 设置系统字体大小影响 rem 的值
 

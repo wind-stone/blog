@@ -14,25 +14,38 @@
 
 <animation-effects-virtual-scroll-item-fixed-height-example></animation-effects-virtual-scroll-item-fixed-height-example>
 
-#### 父组件源码
+<!-- 保留原源码小标题的锚点，兼容已分享的链接。 -->
+<span id="父组件源码"></span><span id="高度固定虚拟滚动组件"></span>
+
+::: code-tabs
+
+@tab 父组件用法
 
 @[code vue](@components/animation-effects/virtual-scroll/item-fixed-height-example.vue)
 
-#### 高度固定虚拟滚动组件
+@tab 虚拟滚动组件
 
 @[code vue](@components/animation-effects/virtual-scroll/item-fixed-height.vue)
+
+:::
 
 ### 元素动态高度
 
 <animation-effects-virtual-scroll-item-dynamic-height-example></animation-effects-virtual-scroll-item-dynamic-height-example>
 
-#### 父组件源码
+<span id="父组件源码-1"></span><span id="动态高度虚拟滚动组件"></span>
+
+::: code-tabs
+
+@tab 父组件用法
 
 @[code vue](@components/animation-effects/virtual-scroll/item-dynamic-height-example.vue)
 
-#### 动态高度虚拟滚动组件
+@tab 虚拟滚动组件
 
 @[code vue](@components/animation-effects/virtual-scroll/item-dynamic-height.vue)
+
+:::
 
 ## 参考文档里的效果
 

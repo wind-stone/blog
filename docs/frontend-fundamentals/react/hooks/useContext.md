@@ -96,6 +96,10 @@ export default function MyApp() {
 
 经典案例：自动嵌套标题。最终 App.js 渲染出来的 Heading 组件，按嵌套次序，Heading 组件依次渲染成 H1/H2/H3/H4。
 
+::: code-tabs
+
+@tab App.js
+
 ```js
 // App.js
 import Heading from './Heading.js';
@@ -129,6 +133,8 @@ export default function Page() {
 }
 ```
 
+@tab Section.js
+
 ```js
 // Section.js
 import { useContext } from 'react';
@@ -145,6 +151,8 @@ export default function Section({ children }) {
   );
 }
 ```
+
+@tab Heading.js
 
 ```js
 // Heading.js
@@ -174,12 +182,16 @@ export default function Heading({ children }) {
 }
 ```
 
+@tab LevelContext.js
+
 ```js
 // LevelContext.js
 import { createContext } from 'react';
 
 export const LevelContext = createContext(0);
 ```
+
+:::
 
 ## 注意事项
 

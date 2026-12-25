@@ -2,7 +2,7 @@
 
 ## 实现 EventEmitter 类，需要实现on, off, once, emit几个方法
 
-参考答案：[https://blog.windstone.work/code-snippet/js/utils/event-emitter.html](https://blog.windstone.work/code-snippet/js/utils/event-emitter.html)
+参考答案：[EventEmitter 实现](/frontend-fundamentals/code-snippet/js/utils/event-emitter.md)
 
 ```js
 const eventEmitter = new EventEmitter();

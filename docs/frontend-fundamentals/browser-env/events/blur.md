@@ -14,9 +14,19 @@
 
 可以发现，第 1 和 2 条已经实现，但 第 3 条实现存在问题：点击清空按钮时，输入框的内容并没有清空。
 
-代码实现如下：
+对比修复前后的实现，关键在于清空按钮上的 `@mousedown.prevent`。
+
+::: code-tabs
+
+@tab 修复前
 
 @[code vue](@components/browser-env/events/blur/stop-blur-before.vue)
+
+@tab 修复后
+
+@[code vue](@components/browser-env/events/blur/stop-blur-after.vue)
+
+:::
 
 究其原因，点击`.clear-icon`时，会先触发`.input`的`blur`事件导致`.clear-icon`元素先消失，因此`.clear-icon`元素并没有触发`click`事件。
 

@@ -725,7 +725,13 @@ export function renderSlot (
 
 注意，本系列源码里讲述的`render`函数的生成，是采用完整版的 Vue.js（运行时 + 编译器），与单文件组件使用`vue-loader`处理的`render`函数有略微差异，不过`_c`函数里的内容部分基本一样。
 
-### 父组件
+### 组件源码
+
+<span id="父组件"></span><span id="子组件"></span>
+
+::: code-tabs
+
+@tab 父组件
 
 ```js
 // Parent.js
@@ -756,7 +762,7 @@ export default {
 }
 ```
 
-### 子组件
+@tab 子组件
 
 ```js
 // Son.js
@@ -779,7 +785,15 @@ export default {
 
 ```
 
-### 父组件的 render 函数
+:::
+
+### 编译后的 render 函数
+
+<span id="父组件的-render-函数"></span><span id="子组件的-render-函数"></span>
+
+::: code-tabs
+
+@tab 父组件
 
 ```js
 (function anonymous() {
@@ -825,7 +839,7 @@ export default {
 })
 ```
 
-### 子组件的 render 函数
+@tab 子组件
 
 ```js
 (function anonymous() {
@@ -853,3 +867,5 @@ export default {
     }
 })
 ```
+
+:::

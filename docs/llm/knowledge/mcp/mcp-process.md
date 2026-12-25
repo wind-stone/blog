@@ -18,62 +18,78 @@
 
 - **参与方**：MCP Client ➡️ MCP Server
 - **动作**：当 Host 启动时，其内部的 MCP Client 会主动连接配置好的 MCP Server，并发起握手，协商协议版本和能力。
-- **通信数据格式 (JSON-RPC 2.0)**：
-    - **请求 (Request)**：
-        ```json
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {
-                "protocolVersion": "2025-06-18",
-                "capabilities": {},
-                "clientInfo": { "name": "MyAIHost", "version": "1.0.0" }
-            }
-        }
-        ```
-    - **响应 (Response)**：
-        ```json
-        {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "result": {
-                "protocolVersion": "2025-06-18",
-                "capabilities": { "tools": {} },
-                "serverInfo": { "name": "WeatherServer", "version": "1.2.0" }
-            }
-        }
-        ```
+- **通信格式**采用 JSON-RPC 2.0。
+
+::: code-tabs
+
+@tab 请求（Request）
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": { "name": "MyAIHost", "version": "1.0.0" }
+    }
+}
+```
+
+@tab 响应（Response）
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": { "tools": {} },
+        "serverInfo": { "name": "WeatherServer", "version": "1.2.0" }
+    }
+}
+```
+
+:::
 
 ### 步骤 2：获取工具列表 (Tools Discovery)
 
 - **参与方**：MCP Client ➡️ MCP Server
 - **动作**：握手成功后，MCP Client 向 Server 询问：“你有哪些工具可以提供？”
-- **通信数据格式**：
-    - **请求**：
-        ```json
-        { "jsonrpc": "2.0", "id": 2, "method": "tools/list" }
-        ```
-    - **响应**：Server 返回标准的 MCP 工具描述（包含 `inputSchema`）。
-        ```json
-        {
-            "jsonrpc": "2.0",
-            "id": 2,
-            "result": {
-                "tools": [
-                    {
-                        "name": "get_weather",
-                        "description": "查询天气",
-                        "inputSchema": {
-                            "type": "object",
-                            "properties": { "city": { "type": "string" } },
-                            "required": ["city"]
-                        }
-                    }
-                ]
+- **响应**包含 Server 返回的标准 MCP 工具描述及其 `inputSchema`。
+
+::: code-tabs
+
+@tab 请求（Request）
+
+```json
+{ "jsonrpc": "2.0", "id": 2, "method": "tools/list" }
+```
+
+@tab 响应（Response）
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+        "tools": [
+            {
+                "name": "get_weather",
+                "description": "查询天气",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": { "city": { "type": "string" } },
+                    "required": ["city"]
+                }
             }
-        }
-        ```
+        ]
+    }
+}
+```
+
+:::
 
 ## 🔄 阶段二：格式转换与大模型推理
 
@@ -114,33 +130,44 @@
     1. LLM 返回带有 `tool_calls` 的响应给 Host。
     2. Host/MCP Client 解析出 LLM 想要调用的工具名和参数。
     3. MCP Client 将这些信息**重新封装**回标准的 MCP `tools/call` 请求，发送给 MCP Server。
-- **通信数据格式**：
-    - **LLM 返回给 Host 的原始响应**：
-        ```json
-        {
-            "role": "assistant",
-            "tool_calls": [
-                { "id": "call_abc", "function": { "name": "get_weather", "arguments": "{\"city\": \"北京\"}" } }
-            ]
-        }
-        ```
-    - **MCP Client 发给 MCP Server 的请求**：
-        ```json
-        {
-            "jsonrpc": "2.0",
-            "id": 3,
-            "method": "tools/call",
-            "params": { "name": "get_weather", "arguments": { "city": "北京" } }
-        }
-        ```
-    - **MCP Server 执行后返回的结果**：
-        ```json
-        {
-            "jsonrpc": "2.0",
-            "id": 3,
-            "result": { "content": [{ "type": "text", "text": "北京今天晴，气温 25°C" }], "isError": false }
-        }
-        ```
+
+下面依次展示 LLM 返回给 Host 的原始响应、MCP Client 发给 MCP Server 的请求和 Server 执行后返回的结果。
+
+::: code-tabs
+
+@tab LLM 响应
+
+```json
+{
+    "role": "assistant",
+    "tool_calls": [
+        { "id": "call_abc", "function": { "name": "get_weather", "arguments": "{\"city\": \"北京\"}" } }
+    ]
+}
+```
+
+@tab MCP 请求
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": { "name": "get_weather", "arguments": { "city": "北京" } }
+}
+```
+
+@tab MCP 响应
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "result": { "content": [{ "type": "text", "text": "北京今天晴，气温 25°C" }], "isError": false }
+}
+```
+
+:::
 
 ### 步骤 6：结果回填与最终生成 (Result Feedback & Final Generation)
 

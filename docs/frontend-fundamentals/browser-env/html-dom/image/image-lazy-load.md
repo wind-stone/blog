@@ -14,9 +14,17 @@
 
 ## 如何判断图片处于页面可视区域？
 
-### 方法一：getBoundingClientRect （推荐）
+### 计算元素相对于视口的位置
 
-`Element.getBoundingClientRect()`方法返回一个`DOMRect`对象，该对象包含的属性包括`Element`元素的大小（`width`、`height`）及其相对于视口左上角的位置（`top`、`left`、`right`、`bottom`）
+**方法一（推荐）** 使用 `Element.getBoundingClientRect()`。它返回的 `DOMRect` 对象包含元素的尺寸（`width`、`height`）及其相对于视口左上角的位置（`top`、`left`、`right`、`bottom`）。
+
+**方法二** 通过 `offsetTop`、`offsetLeft` 和滚动距离 `scrollTop`、`scrollLeft` 计算元素相对于视口的位置。
+
+<span id="方法一-getboundingclientrect-推荐"></span><span id="方法二-offsettop-offsetleft、scrolltop-srollleft"></span>
+
+::: code-tabs
+
+@tab getBoundingClientRect
 
 ```js
 function isInViewport(el) {
@@ -30,7 +38,7 @@ function isInViewport(el) {
 }
 ```
 
-### 方法二：offsetTop/offsetLeft、scrollTop/srollLeft
+@tab offsetTop
 
 ```js
 function isInViewport(el) {
@@ -53,6 +61,8 @@ function isInViewport(el) {
          -width < offsetLeft - scrollLeft && offsetLeft - scrollLeft < vpWidth
 }
 ```
+
+:::
 
 ### 方法三：原生 IntersectionObserver 函数
 

@@ -6,6 +6,12 @@
 
 ## 实现
 
+<span id="优化"></span><span id="二分法插入排序"></span>
+
+::: code-tabs
+
+@tab 基础版
+
 ```js
 function insertionSort(arr) {
   const len = arr.length
@@ -23,13 +29,7 @@ function insertionSort(arr) {
 }
 ```
 
-## 分析
-
-注意：如果插入时发现前一位置与插入值相等，则插入在其后。
-
-## 优化
-
-### 二分法插入排序
+@tab 二分法
 
 ```js
 function insertionSort(arr) {
@@ -53,6 +53,14 @@ function insertionSort(arr) {
   return arr
 }
 ```
+
+:::
+
+## 分析
+
+注意：如果插入时发现前一位置与插入值相等，则插入在其后。
+
+二分法插入排序用二分查找确定插入位置，再将后面的元素依次右移。
 
 ## Reference
 

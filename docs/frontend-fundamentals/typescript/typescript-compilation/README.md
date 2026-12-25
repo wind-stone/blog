@@ -25,6 +25,12 @@ export class Person {
 }
 ```
 
+`Person` 既是值也是类型。先看只把 `Person` 作为类型使用的情况。
+
+::: code-tabs
+
+@tab index.ts
+
 ```ts
 // index.ts
 import { Person } from './person';
@@ -34,7 +40,7 @@ const person: Person = {
 }
 ```
 
-`Person`既是值也是类型，若上的代码里，`Person`仅是被作为类型使用，因此编译结果是：
+@tab 编译后的 index.js
 
 ```js
 // index.js
@@ -45,9 +51,15 @@ const person = {
 };
 ```
 
+:::
+
 可以发现，产出文件里并没有`import`语句对应的代码。
 
-若是将`Person`作为类使用:
+如果把上例的对象字面量改成 `new Person(...)`，运行时就需要用到 `Person` 这个值。对比原来的类型用法和实例化后的 JavaScript，可以看到编译器保留了对 `./person` 的模块导入。
+
+::: code-tabs
+
+@tab index.ts（仅用作类型）
 
 ```ts
 // index.ts
@@ -58,7 +70,7 @@ const person: Person = {
 }
 ```
 
-则产出文件里会保留`import`语句，并将其编译为对应的模块导入语句。
+@tab index.js（实例化）
 
 ```js
 // index.js
@@ -68,7 +80,13 @@ const person_1 = require("./person");
 const person = new person_1.Person('wind-stone');
 ```
 
+:::
+
 ### 在声明文件里有声明但在运行时里不一定有对应实现
+
+::: code-tabs
+
+@tab my-file.ts
 
 ```ts
 // my-file.ts
@@ -83,9 +101,7 @@ const num = 10;
 num.isEven()
 ```
 
-上面的代码通过对全局`Number`进行扩展，添加了`isEven`方法，因此`num.isEven()`不会引起 TypeScript 的报错。
-
-但是上面的源码经过 TypeScript 编译后，变成：
+@tab 编译后的 my-file.js
 
 ```js
 "use strict";
@@ -93,6 +109,10 @@ const num = 10;
 // 上面通过对全局 Number 进行扩展
 num.isEven();
 ```
+
+:::
+
+上面的 TypeScript 代码通过对全局`Number`进行扩展，添加了`isEven`方法，因此`num.isEven()`不会引起 TypeScript 的报错。
 
 在实际运行时，因为并没有实现`Number`上的`isEven`方法，会导致运行时报错。
 
@@ -138,7 +158,11 @@ export default _default;
 }
 ```
 
-之后，我们在`program.ts`里导入`box`模块。
+我们在 `program.ts` 里导入 `box` 模块，执行 `tsc program.ts` 得到 `program.js`。
+
+::: code-tabs
+
+@tab program.ts
 
 ```ts
 // program.ts
@@ -147,7 +171,7 @@ import box from './box';
 console.log(box)
 ```
 
-最后，我们执行`tsc program.ts`得到`program.js`文件。
+@tab 编译后的 program.js
 
 ```js
 // program.js
@@ -156,6 +180,8 @@ exports.__esModule = true;
 var box_1 = require("./box");
 console.log(box_1["default"]);
 ```
+
+:::
 
 我们发现，最终产出的`program.js`文件里是通过`require("./box")`来导入`box`模块的，且模块的路径仍为`./box`。
 

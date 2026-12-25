@@ -5,7 +5,13 @@
 
 ## AC 代码
 
-### 方法一：深度优先搜索
+两种写法都使用深度优先搜索。第一种沿路径累加数值，第二种先拼接字符串，到叶子节点时再转成数字。
+
+<span id="方法一-深度优先搜索"></span><span id="方法二"></span>
+
+::: code-tabs
+
+@tab 数值累加
 
 ```js
 /**
@@ -41,9 +47,7 @@ var sumNumbers = function (root) {
 };
 ```
 
-### 方法二
-
-基本上跟方法一本质上一样。
+@tab 字符串拼接
 
 ```js
 /**
@@ -86,3 +90,5 @@ var sumNumbers = function (root) {
     return sum;
 };
 ```
+
+:::

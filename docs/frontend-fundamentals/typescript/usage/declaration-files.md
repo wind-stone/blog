@@ -101,7 +101,9 @@ person
 
 假设第三方模块没有提供类型声明文件，我们可以在项目为该模块编写一个类型声明文件。（当然，最好的方式是编写后发布到 NPM 的`@types`里）
 
-第三方模块的内容为:
+::: code-tabs
+
+@tab 第三方模块
 
 ```js
 // human/index.js
@@ -125,7 +127,7 @@ export function getFullName(human) {
 export default 'v1.0.0';
 ```
 
-类型声明文件：
+@tab 类型声明
 
 ```ts
 // 项目根目录下 types/human/index.d.ts
@@ -149,9 +151,7 @@ declare module "human" {
 }
 ```
 
-在上述的类型声明文件里，`declare module "<module-name>"`声明了一个环境模块，这意味着告诉 TypeScript 编译器这个模块在运行时是存在的。
-
-最后，将`types`目录添加到`tsconfig.json`的`typeRoots`里。
+@tab tsconfig.json
 
 ```json
 // tsconfig.json
@@ -164,6 +164,12 @@ declare module "human" {
   }
 }
 ```
+
+:::
+
+在上述的类型声明文件里，`declare module "<module-name>"`声明了一个环境模块，这意味着告诉 TypeScript 编译器这个模块在运行时是存在的。
+
+最后，将`types`目录添加到`tsconfig.json`的`typeRoots`里。
 
 ## 文章里的其他内容
 

@@ -7,14 +7,9 @@
 
 ## AC 代码
 
-### 方式一：穿针引线
+::: code-tabs
 
-复杂度分析
-
-- 时间复杂度：O(N)，其中 N 是链表总节点数。最坏情况下，需要遍历整个链表。
-- 空间复杂度：O(1)。只使用到常数个变量。
-
-这个方法需要遍历两次 left -> right，第一次是确定 left/right 节点，第二次是逆转 left -> right。
+@tab 两次遍历
 
 ```js
 function ListNode(val, next) {
@@ -87,14 +82,7 @@ var reverseBetween = function (head, left, right) {
 };
 ```
 
-### 方式二：一次遍历「穿针引线」
-
-复杂度分析：
-
-- 时间复杂度：O(N)，其中 N 是链表总节点数。最多只遍历了链表一次，就完成了反转。
-- 空间复杂度：O(1)。只使用到常数个变量。
-
-这个方法只遍历了一次。
+@tab 一次遍历
 
 ```js
 function ListNode(val, next) {
@@ -141,3 +129,23 @@ var reverseBetween = function (head, left, right) {
     return virtualHead.next;
 };
 ```
+
+:::
+
+### 方式一：穿针引线
+
+复杂度分析
+
+- 时间复杂度：O(N)，其中 N 是链表总节点数。最坏情况下，需要遍历整个链表。
+- 空间复杂度：O(1)。只使用到常数个变量。
+
+这个方法需要遍历两次 left -> right，第一次是确定 left/right 节点，第二次是逆转 left -> right。
+
+### 方式二：一次遍历「穿针引线」
+
+复杂度分析：
+
+- 时间复杂度：O(N)，其中 N 是链表总节点数。最多只遍历了链表一次，就完成了反转。
+- 空间复杂度：O(1)。只使用到常数个变量。
+
+这个方法只遍历了一次。

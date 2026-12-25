@@ -203,6 +203,10 @@ window.name = 'some data from server or somewhere'
   - 代理页面`source/proxy.html`（解决兼容性问题）
   - 要跨域的页面`target.com/target.html`
 
+::: code-tabs
+
+@tab 主页面
+
 ```js
 // source.com/main.html
 window.addEventListener("hashchange", function () {
@@ -215,6 +219,8 @@ iframe.style.display = 'none'
 iframe.src = 'target.com/target.html'
 document.body.appendChild(iframe)
 ```
+
+@tab 目标页面
 
 ```js
 // target.com/target.html
@@ -229,10 +235,14 @@ try {
 }
 ```
 
+@tab 代理页面
+
 ```js
 // source.com/proxy.html
 parent.parent.location.hash = self.location.hash.substring(1)
 ```
+
+:::
 
 优点：
 

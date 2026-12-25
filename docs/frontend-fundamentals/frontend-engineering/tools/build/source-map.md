@@ -58,17 +58,17 @@ Q: 每个 Base64 的字符是 6 比特，代表一个 VLQ 的二进制组（`bin
 
 A: 不会，若偏移超过 16，则会用 2 个及以上二进制组来表示，因此一个偏移量可能会产生多个 Base64 字符。因此`mappings`里的每个位置上的字符数可能不止 5 个，但是其所代表的信息最多 5 个，也就是说，里面的多个字符可能代表 1 个信息。
 
-实例：
+以 `program.ts` 为例，TypeScript 编译器会生成 `program.js` 和 `program.js.map`。
 
-`program.ts`:
+::: code-tabs
+
+@tab program.ts
 
 ```ts
 const aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa = 1;
 ```
 
-经过 TypeScript Compiler 编译后，产生`program.js`和`program.js.map`。
-
-`program.js`:
+@tab program.js
 
 ```js
 "use strict";
@@ -76,7 +76,7 @@ var aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa = 1;
 //# sourceMappingURL=program.js.map
 ```
 
-`program.js.map`:
+@tab program.js.map
 
 ```json
 {
@@ -88,6 +88,8 @@ var aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa = 1;
     "mappings":";AAAA,IAAM,oCAAoC,GAAG,CAAC,CAAC"
 }
 ```
+
+:::
 
 其中的`mappings`经过[Base64 VLQ 解码](https://www.murzwin.com/base64vlq.html)后，得到:
 

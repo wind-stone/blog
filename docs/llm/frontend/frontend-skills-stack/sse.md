@@ -65,7 +65,11 @@ WebSocket 是一种独立于 HTTP 的**全双工（双向）通信协议**。虽
 
 ### 示例
 
-#### EventSource 请求示例
+<span id="eventsource-请求示例"></span><span id="fetch-sse-请求示例"></span><span id="microsoft-fetch-event-source-请求示例"></span>
+
+::: code-tabs
+
+@tab EventSource
 
 ```js
 // 1. 创建 EventSource 实例并建立连接
@@ -112,7 +116,7 @@ eventSource.onerror = error => {
 eventSource.close();
 ```
 
-#### fetch SSE 请求示例
+@tab Fetch
 
 ```js
 async function fetchSSE(url, options, onMessage) {
@@ -165,7 +169,7 @@ fetchSSE(
 );
 ```
 
-#### @microsoft/fetch-event-source 请求示例
+@tab fetch-event-source
 
 ```js
 import { fetchEventSource } from '@microsoft/fetch-event-source';
@@ -188,6 +192,8 @@ await fetchEventSource('/api/stream-chat', {
     },
 });
 ```
+
+:::
 
 ## Fetch API 和 传统的 XHR 有什么区别？在处理 AI 流式输出时你会选择哪一个？
 

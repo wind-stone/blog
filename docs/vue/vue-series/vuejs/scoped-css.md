@@ -23,11 +23,17 @@
 
 转换结果：
 
+::: code-tabs
+
+@tab HTML
+
 ```html
 <div data-v-469af010 class="hello">
   <div data-v-469af010 class="world"></div>
 </div>
 ```
+
+@tab CSS
 
 ```css
 .hello[data-v-469af010] {
@@ -37,6 +43,8 @@
   color: #444;
 }
 ```
+
+:::
 
 ## 渲染规则
 
@@ -50,27 +58,9 @@
 
 若是父组件的样式是`scoped`，如何在父组件里，覆盖子组件里 DOM 元素的样式呢？
 
-```html
-<template>
-  <div class="child-component">
-    <button>你好</button>
-  </div>
-</template>
+::: code-tabs
 
-<script>
-export default {
-  name: 'ChildComponent'
-}
-</script>
-
-<style lang="less">
-button {
-    background-color: red;
-}
-</style>
-```
-
-子组件`ChildComponent`如上所示，`button`的背景颜色是`red`。
+@tab 父组件
 
 ```html
 <template>
@@ -103,9 +93,37 @@ export default {
 </style>
 ```
 
-父组件`HelloWorld`如上所示，正如你所见，在父组件的样式里，想修改子组件`ChildComponent`里`button`元素的背景色为`green`。但是因为父组件`HelloWorld`的样式里添加了`scoped`，结果并不能如愿，button 的颜色仍然是`red`。
+@tab 子组件
+
+```html
+<template>
+  <div class="child-component">
+    <button>你好</button>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'ChildComponent'
+}
+</script>
+
+<style lang="less">
+button {
+    background-color: red;
+}
+</style>
+```
+
+:::
+
+子组件 `ChildComponent` 将 `button` 的背景色设为 `red`。父组件 `HelloWorld` 想把它改为 `green`，但父组件的样式加了 `scoped`，按钮的背景色仍然是 `red`。
 
 最终渲染出来的 HTML 和 CSS 如下所示。
+
+::: code-tabs
+
+@tab HTML
 
 ```html
 <div data-v-469af010 class="hello"">
@@ -115,6 +133,8 @@ export default {
   </div>
 </div>
 ```
+
+@tab CSS
 
 ```css
 <!-- 子组件样式 -->
@@ -133,6 +153,8 @@ button {
   background-color: green;
 }
 ```
+
+:::
 
 最终编译出的 CSS 里，关于`button`的规则里，`button`选择器后追加了属性选择器`[data-v-469af010]`。但是在渲染出的 HTML 里，`button`元素并没有`data-v-469af010`属性，导致父组件样式里声明的背景颜色`green`实际上并没有覆盖子组件里`button`的背景颜色`red`。
 

@@ -10,6 +10,10 @@ Vue 允许以工厂函数的方式定义组件，而在工厂函数内部，可�
 - Promise 异步组件
 - 高级异步组件
 
+::: code-tabs
+
+@tab 普通写法
+
 ```js
 // 普通异步组件
 Vue.component('async-example', function (resolve, reject) {
@@ -22,6 +26,8 @@ Vue.component('async-example', function (resolve, reject) {
 })
 ```
 
+@tab Promise 写法
+
 ```js
 // 返回 Promise 的异步组件
 Vue.component(
@@ -30,6 +36,8 @@ Vue.component(
   () => import('./my-async-component')
 )
 ```
+
+@tab 高级写法
 
 ```js
 // 高级异步组件
@@ -47,6 +55,8 @@ const AsyncComponent = () => ({
   timeout: 3000
 })
 ```
+
+:::
 
 ## 处理异步组件
 

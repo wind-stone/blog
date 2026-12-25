@@ -188,7 +188,7 @@ splitter = RecursiveCharacterTextSplitter(
 
 2、输出自校验——LLM 生成回答后，再用一次 LLM 检查：回答的每一条是否都能在检索结果中找到依据？找不到的标注为"未验证"。
 
-```prompt
+```python
 VERIFICATION_PROMPT = """
 请检查以下回答是否每一条都能在参考资料中找到依据。
 对于每条声明，标注：✅ 有依据 / ❌ 无依据 / ⚠️ 部分依据

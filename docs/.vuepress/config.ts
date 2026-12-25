@@ -31,6 +31,13 @@ export default defineUserConfig({
             lastUpdated: false,
             contributors: false,
             markdown: {
+                highlighter: {
+                    type: 'shiki',
+                    // Vue 示例内嵌的 Less 需要提前加载语法，避免高亮结果依赖文章的处理顺序。
+                    langs: ['less'],
+                    langAlias: { wxml: 'html' },
+                },
+                codeTabs: true,
                 figure: true,
                 imgLazyload: true,
                 imgMark: false,
@@ -39,7 +46,30 @@ export default defineUserConfig({
             },
             plugins: {
                 icon: false, // 未使用图标插件，避免每页从 CDN 加载 Iconify
-                search: { maxSuggestions: 10 },
+                slimsearch: {
+                    indexContent: true,
+                    suggestion: false,
+                    locales: {
+                        '/': {
+                            placeholder: '搜索全文',
+                            search: '搜索',
+                            clear: '清空搜索框',
+                            remove: '删除记录',
+                            searching: '搜索中…',
+                            cancel: '取消',
+                            defaultTitle: '文章',
+                            select: '选择',
+                            navigate: '切换',
+                            autocomplete: '自动补全',
+                            exit: '关闭',
+                            queryHistory: '搜索历史',
+                            resultHistory: '最近访问',
+                            emptyHistory: '暂无搜索历史',
+                            emptyResult: '未找到相关内容',
+                            loading: '正在加载搜索索引…',
+                        },
+                    },
+                },
                 watermark: {
                     enabled: true,
                     watermarkOptions: {

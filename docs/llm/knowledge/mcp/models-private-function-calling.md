@@ -6,11 +6,17 @@
 
 为了让你直观地感受到这些不同，我们以同一个“查询天气”的工具为例，看看这三大厂商具体的格式区别：
 
-### 1. OpenAI：`tools` 数组与 `tool_calls` 响应
+### 请求格式
 
-OpenAI 目前采用标准的 `tools` 数组来传入工具定义，并在响应中通过 `tool_calls` 返回调用指令。
+<span id="_1-openai-tools-数组与-tool-calls-响应"></span><span id="_2-anthropic-claude-input-schema-与-tool-use-内容块"></span><span id="_3-google-gemini-functiondeclarations"></span>
 
-- **请求时（定义工具）：** 必须包裹在 `type: "function"` 的外壳中。
+- **OpenAI** 在 `tools` 数组里定义工具，每项都要用 `type: "function"` 标明类型，参数写在 `function.parameters` 中。
+- **Anthropic (Claude)** 直接在 `tools` 的每一项中用 `input_schema` 描述参数，省去了 `function` 这一层嵌套。
+- **Google (Gemini)** 用 `functionDeclarations` 声明工具。
+
+::: code-tabs
+
+@tab OpenAI
 
 ```json
 // OpenAI 的请求格式
@@ -34,31 +40,7 @@ OpenAI 目前采用标准的 `tools` 数组来传入工具定义，并在响应�
 }
 ```
 
-- **响应时（模型返回）：** 返回一个 `tool_calls` 数组，且参数 `arguments` 是一个**转义后的 JSON 字符串**。
-
-```json
-// OpenAI 的响应格式
-{
-    "role": "assistant",
-    "content": null,
-    "tool_calls": [
-        {
-            "id": "call_abc123",
-            "type": "function",
-            "function": {
-                "name": "get_weather",
-                "arguments": "{\"city\": \"北京\"}" // 注意：这里是字符串，需要手动 JSON.parse
-            }
-        }
-    ]
-}
-```
-
-### 2. Anthropic (Claude)：`input_schema` 与 `tool_use` 内容块
-
-Claude 的格式更加扁平化，去掉了 `type: "function"` 的嵌套，并且响应结构与 OpenAI 完全不同。
-
-- **请求时（定义工具）：** 直接使用 `input_schema` 字段，而不是 `parameters`。
+@tab Claude
 
 ```json
 // Claude 的请求格式
@@ -80,28 +62,7 @@ Claude 的格式更加扁平化，去掉了 `type: "function"` 的嵌套，并�
 }
 ```
 
-- **响应时（模型返回）：** 工具调用作为 `content` 数组中的一个独立对象存在，类型为 `tool_use`，且参数 `input` 直接就是一个**原生的 JSON 对象**。
-
-```json
-// Claude 的响应格式
-{
-    "role": "assistant",
-    "content": [
-        {
-            "type": "tool_use", // 注意：类型标识在这里
-            "id": "toolu_xyz789",
-            "name": "get_weather",
-            "input": { "city": "北京" } // 注意：这里直接是对象，不需要 JSON.parse
-        }
-    ]
-}
-```
-
-### 3. Google (Gemini)：`functionDeclarations`
-
-Google 在术语上与其他两家略有不同，它通常使用 `functionDeclarations` 来定义工具。
-
-- **请求时（定义工具）：** 核心字段是 `functionDeclarations`。
+@tab Gemini
 
 ```json
 // Gemini 的请求格式
@@ -126,6 +87,54 @@ Google 在术语上与其他两家略有不同，它通常使用 `functionDeclar
     ]
 }
 ```
+
+:::
+
+### 响应格式
+
+- **OpenAI** 在 `tool_calls` 数组中返回调用指令，参数 `arguments` 是一个**转义后的 JSON 字符串**。
+- **Anthropic (Claude)** 在 `content` 数组中返回类型为 `tool_use` 的内容块，参数 `input` 是一个**原生的 JSON 对象**。
+
+::: code-tabs
+
+@tab OpenAI
+
+```json
+// OpenAI 的响应格式
+{
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [
+        {
+            "id": "call_abc123",
+            "type": "function",
+            "function": {
+                "name": "get_weather",
+                "arguments": "{\"city\": \"北京\"}" // 注意：这里是字符串，需要手动 JSON.parse
+            }
+        }
+    ]
+}
+```
+
+@tab Claude
+
+```json
+// Claude 的响应格式
+{
+    "role": "assistant",
+    "content": [
+        {
+            "type": "tool_use", // 注意：类型标识在这里
+            "id": "toolu_xyz789",
+            "name": "get_weather",
+            "input": { "city": "北京" } // 注意：这里直接是对象，不需要 JSON.parse
+        }
+    ]
+}
+```
+
+:::
 
 ### 总结对比
 

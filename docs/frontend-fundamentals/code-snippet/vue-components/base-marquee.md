@@ -10,12 +10,18 @@
 
 <code-snippet-vue-components-base-marquee-example></code-snippet-vue-components-base-marquee-example>
 
-## 调用
+## 代码
+
+<span id="调用"></span><span id="组件源码"></span>
+
+::: code-tabs
+
+@tab 父组件用法
 
 @[code vue](@components/code-snippet/vue-components/base-marquee/example.vue)
 
-## 代码
-
-### 组件源码
+@tab 跑马灯组件
 
 @[code vue](@components/code-snippet/vue-components/base-marquee/index.vue)
+
+:::

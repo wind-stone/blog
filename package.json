@@ -32,17 +32,17 @@
         "@vue/runtime-core": "^3.5.48",
         "@vuepress/bundler-vite": "2.0.0-rc.33",
         "@vuepress/plugin-register-components": "2.0.0-rc.143",
-        "@vuepress/plugin-search": "2.0.0-rc.144",
+        "@vuepress/plugin-slimsearch": "2.0.0-rc.144",
         "@vuepress/plugin-watermark": "2.0.0-rc.144",
         "eslint": "^9.39.5",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-vue": "^9.28.0",
         "globals": "^17.5.0",
         "husky": "^9.1.6",
-        "less": "^4.2.0",
+        "less": "^4.9.1",
         "lint-staged": "^15.5.2",
         "prettier": "^3.8.3",
-        "sass-embedded": "^1.108.2",
+        "sass-embedded": "^1.109.0",
         "typescript": "^6.0.2",
         "vue": "^3.5.48",
         "vue-eslint-parser": "^9.4.3",
@@ -50,7 +50,7 @@
         "vuepress-theme-hope": "2.0.0-rc.112"
     },
     "dependencies": {
-        "@giscus/vue": "^3.0.0",
+        "@giscus/vue": "^3.1.1",
         "fastclick": "^1.0.6"
     },
     "engines": {
@@ -65,7 +65,8 @@
             "parse5@7": "8.1.1"
         },
         "patchedDependencies": {
-            "domutils@4.1.2": "patches/domutils@4.1.2.patch"
+            "domutils@4.1.2": "patches/domutils@4.1.2.patch",
+            "vuepress-theme-hope@2.0.0-rc.112": "patches/vuepress-theme-hope@2.0.0-rc.112.patch"
         }
     }
 }

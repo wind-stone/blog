@@ -25,7 +25,11 @@
   - `index.js`
 - `webpack.config.js`
 
-### 配置文件 webpack.config.js
+<span id="配置文件-webpack-config-js"></span><span id="入口文件-index-js"></span><span id="模块-a-js"></span><span id="模块-b-js"></span><span id="模块-c-js"></span>
+
+::: code-tabs
+
+@tab webpack.config.js
 
 ```js
 const path = require('path')
@@ -54,7 +58,7 @@ module.exports = {
 }
 ```
 
-### 入口文件 index.js
+@tab index.js
 
 ```js
 import { A } from './a'
@@ -66,14 +70,14 @@ import(/* webpackChunkName: "c" */ './c').then(content => {
 })
 ```
 
-### 模块 a.js
+@tab a.js
 
 ```js
 export const A = 'A'
 export const a = 'a'
 ```
 
-### 模块 b.js
+@tab b.js
 
 ```js
 export default function () {
@@ -81,11 +85,13 @@ export default function () {
 }
 ```
 
-### 模块 c.js
+@tab c.js
 
 ```js
 export default 'C'
 ```
+
+:::
 
 ## 产出文件及结构分析
 

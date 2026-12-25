@@ -8,7 +8,11 @@
 
 ## 实现
 
-### 队列执行器
+<span id="队列执行器"></span><span id="迭代器"></span><span id="测试"></span>
+
+::: code-tabs
+
+@tab 队列执行器
 
 ```js
 /**
@@ -39,7 +43,7 @@ function runQueen(queen, iterator, cb) {
 }
 ```
 
-### 迭代器
+@tab 迭代器
 
 ```js
 let sum = 0
@@ -61,7 +65,7 @@ function iterator(queenFn, next) {
 }
 ```
 
-### 测试
+@tab 测试
 
 ```js
 const queen = [
@@ -104,3 +108,5 @@ runQueen(queen, iterator, () => {
   console.log('sum: ', sum)
 })
 ```
+
+:::

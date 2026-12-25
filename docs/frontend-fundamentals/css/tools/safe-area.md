@@ -4,7 +4,9 @@
 
 针对 iPhone X 等手机，给元素的任意属性，添加安全距离，兼容 iOS 11.1 的`constant`和 iOS 11.2+ 的`env`。
 
-## stylus 版本
+::: code-tabs
+
+@tab Stylus
 
 ```styl
 safe-area-mixin($property, $position = bottom, $value = 0px, $important = false)
@@ -12,6 +14,33 @@ safe-area-mixin($property, $position = bottom, $value = 0px, $important = false)
     for fn in constant env
         {$property} s('calc(%s + %s(safe-area-inset-%s)', $value, fn, $position) $important == true ? !important : unquote('')
 ```
+
+@tab Less
+
+```less
+.safe-area-bottom(@property: padding-bottom; @position: bottom; @offset: 0px) {
+    @supports (bottom: constant(safe-area-inset-bottom)) or (bottom: env(safe-area-inset-bottom)) {
+        & when(@offset = 0) {
+            @{property}: ~'env(safe-area-inset-@{position})';
+            @{property}: ~'constant(safe-area-inset-@{position})';
+        }
+
+        & when(@offset > 0) {
+            @{property}: ~'calc(@{offset} + env(safe-area-inset-@{position}))';
+            @{property}: ~'calc(@{offset} + constant(safe-area-inset-@{position}))';
+        }
+
+        & when(@offset < 0) {
+            @{property}: ~'calc(@{offset} - env(safe-area-inset-@{position}))';
+            @{property}: ~'calc(@{offset} - constant(safe-area-inset-@{position}))';
+        }
+    }
+}
+```
+
+:::
+
+## stylus 版本
 
 其中，`safe-area-mixin`的参数为：
 
@@ -44,27 +73,6 @@ body {
 ```
 
 ## less 版本
-
-```less
-.safe-area-bottom(@property: padding-bottom; @position: bottom; @offset: 0px) {
-    @supports (bottom: constant(safe-area-inset-bottom)) or (bottom: env(safe-area-inset-bottom)) {
-        & when(@offset = 0) {
-            @{property}: ~'env(safe-area-inset-@{position})';
-            @{property}: ~'constant(safe-area-inset-@{position})';
-        }
-
-        & when(@offset > 0) {
-            @{property}: ~'calc(@{offset} + env(safe-area-inset-@{position}))';
-            @{property}: ~'calc(@{offset} + constant(safe-area-inset-@{position}))';
-        }
-
-        & when(@offset < 0) {
-            @{property}: ~'calc(@{offset} - env(safe-area-inset-@{position}))';
-            @{property}: ~'calc(@{offset} - constant(safe-area-inset-@{position}))';
-        }
-    }
-}
-```
 
 前提：`@property`传入`padding-bottom`，`@position`传入`bottom`。
 

@@ -12,7 +12,14 @@
 
 ### 方法一：自顶向下的递归
 
-#### 写法一
+- **写法二** 会计算所有节点的深度，性能较差。
+- **写法三（推荐）** 在 `getDepth` 中同时计算深度、判断左右子树是否平衡。遇到不平衡的子树就提前返回 `-1`。
+
+<span id="写法一"></span><span id="写法二"></span><span id="写法三-推荐"></span>
+
+::: code-tabs
+
+@tab 写法一
 
 ```js
 const getDepth = node => {
@@ -43,9 +50,7 @@ var isBalanced = function (root) {
 };
 ```
 
-#### 写法二
-
-这种写法性价较差，因为它会计算所有节点的深度。
+@tab 写法二
 
 ```js
 var isBalanced = function (root) {
@@ -80,9 +85,7 @@ var isBalanced = function (root) {
 };
 ```
 
-#### 写法三（推荐）
-
-这种写法性能是最好的，在 getDepth 里不仅计算了节点的深度，同时还判断了节点左右子树是否是平衡二叉树。
+@tab 写法三（推荐）
 
 ```js
 const getDepth = node => {
@@ -130,3 +133,5 @@ var isBalanced = function (root) {
     return getDepth(root) !== -1;
 };
 ```
+
+:::

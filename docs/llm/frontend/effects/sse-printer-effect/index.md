@@ -11,10 +11,16 @@
 
 ## 源码
 
-### 前端代码
+<span id="前端代码"></span><span id="后端代码"></span>
+
+::: code-tabs
+
+@tab Vue 前端
 
 @[code vue](@components/llm/sse-printer-effect/index.vue)
 
-### 后端代码
+@tab Node.js 后端
 
 @[code js](@components/llm/sse-printer-effect/nodejs-backend/index.js)
+
+:::

@@ -1,5 +1,9 @@
 # 滚动穿透
 
+::: code-tabs
+
+@tab HTML
+
 ```html
 <div class="rule-mask popup-mask">
   <div class="rule-content popup-content">
@@ -44,6 +48,8 @@
 </div>
 ```
 
+@tab CSS
+
 ```css
 .popup-mask {
     position: fixed;
@@ -81,6 +87,8 @@
     overflow: scroll
 }
 ```
+
+@tab JavaScript
 
 ```js
 // 使用了 zepto
@@ -136,3 +144,5 @@ function forbidBgScroll() {
 
 forbidBgScroll();
 ```
+
+:::

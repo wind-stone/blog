@@ -3,13 +3,13 @@ export default {
     '/frontend-fundamentals/articles/': [
         {
             text: '文章列表',
-            collapsable: false,
+            collapsible: false,
             prefix: '/frontend-fundamentals/articles',
             children: ['string-literal/', 'line-terminator/', 'wechat-mini-program-sourcemap/'],
         },
         {
             text: '日常阅读文章',
-            collapsable: false,
+            collapsible: false,
             prefix: '/frontend-fundamentals/articles',
             children: ['good-articles/', 'good-articles/javascript'],
         },

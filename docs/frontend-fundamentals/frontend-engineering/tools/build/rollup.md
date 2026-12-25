@@ -28,6 +28,10 @@ Reference
 
 ## 完整配置
 
+::: code-tabs
+
+@tab Babel 配置
+
 ```js
 // src/.babelrc
 {
@@ -41,6 +45,8 @@ Reference
   "plugins": ["external-helpers"]
 }
 ```
+
+@tab Rollup 配置
 
 ```js
 import resolve from 'rollup-plugin-node-resolve';
@@ -61,3 +67,5 @@ export default {
   ]
 };
 ```
+
+:::

@@ -23,7 +23,7 @@ export default {
                         {
                             text: 'npm',
                             prefix: 'npm',
-                            collapsable: true,
+                            collapsible: true,
                             children: [
                                 '',
                                 'npm-command',
@@ -79,14 +79,14 @@ export default {
                                 {
                                     text: 'Webpack 配置',
                                     prefix: 'config',
-                                    collapsable: true,
+                                    collapsible: true,
                                     children: ['whole-config', 'practical-config', 'config-tools', 'dead-code'],
                                 },
                                 'webpack4-import',
                                 {
                                     text: 'Tapable',
                                     prefix: 'tapable',
-                                    collapsable: true,
+                                    collapsible: true,
                                     children: ['', 'tapable-readme'],
                                 },
                             ],
@@ -114,7 +114,7 @@ export default {
                         {
                             text: 'ESLint',
                             prefix: 'code-formatter/eslint',
-                            collapsable: true,
+                            collapsible: true,
                             children: [
                                 '',
                                 'eslint-vscode',

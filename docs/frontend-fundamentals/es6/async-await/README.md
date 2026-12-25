@@ -299,6 +299,10 @@ f()
     - 处理方式二`promise.then/catch`：`result`的值为`then/catch`方法里的`rejected`函数`return`的值
   - `promise`无错误处理，则会结束`async`函数的执行，改变`returnedPromise`的状态为`rejected`
 
+::: code-tabs
+
+@tab try...catch
+
 ```js
 // promise 状态变为 rejected 且通过 try...catch 的方式进行错误处理
 async function asyncFn() {
@@ -321,6 +325,8 @@ async function asyncFn() {
 let pro = asyncFn()
 ```
 
+@tab Promise.catch
+
 ```js
 // promise 状态变为 rejected 且通过 then/catch 的方式进行错误处理
 async function asyncFn() {
@@ -341,6 +347,8 @@ async function asyncFn() {
 
 let pro = asyncFn()
 ```
+
+:::
 
 ## async 函数的常用场景
 

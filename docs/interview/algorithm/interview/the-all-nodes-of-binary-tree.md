@@ -15,7 +15,9 @@ function countsNodes(root) {}
 
 参考答案：
 
-1、递归
+::: code-tabs
+
+@tab 递归
 
 ```js
 function countsNodes(root) {
@@ -26,7 +28,7 @@ function countsNodes(root) {
 }
 ```
 
-2、迭代
+@tab 迭代一（出队）
 
 ```js
 function countsNodes(root) {
@@ -49,7 +51,7 @@ function countsNodes(root) {
 }
 ```
 
-或者
+@tab 迭代二（下标）
 
 ```js
 function countsNodes(root) {
@@ -74,3 +76,5 @@ function countsNodes(root) {
     return sum;
 }
 ```
+
+:::

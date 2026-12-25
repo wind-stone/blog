@@ -4,6 +4,10 @@
 
 ## 单行省略
 
+::: code-tabs
+
+@tab SCSS
+
 ```scss
 @mixin one-line-ellipsis {
   white-space: nowrap;
@@ -11,6 +15,8 @@
   overflow: hidden;
 }
 ```
+
+@tab Stylus
 
 ```stylus
 one-line-ellipsis(maxWidth = 100%)
@@ -20,6 +26,8 @@ one-line-ellipsis(maxWidth = 100%)
     overflow hidden
 ```
 
+@tab Less
+
 ```less
 .one-line-ellipsis() {
     white-space: nowrap;
@@ -27,6 +35,8 @@ one-line-ellipsis(maxWidth = 100%)
     overflow: hidden;
 }
 ```
+
+:::
 
 ## 多行省略
 

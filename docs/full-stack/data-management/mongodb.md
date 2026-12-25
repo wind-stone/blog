@@ -19,7 +19,7 @@ cd /usr/local/mongodb/bin
 ./mongod --config mongod.conf
 ```
 
-```conf
+```yaml
 systemLog:
     destination: file
     path: "/usr/local/mongodb/mongod.log"

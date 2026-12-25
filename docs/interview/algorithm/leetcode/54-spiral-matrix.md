@@ -5,9 +5,15 @@
 
 ## AC 代码
 
-### 方法一：模拟【推荐】
+- **模拟（推荐）** 和按层模拟思路相同，换方向时的处理更巧妙。
+- **按层模拟** 先遍历最外一圈，再依次向内遍历。
+- **暴力求解** 是我自己写的版本。
 
-跟方法二本质上是一样的，只是在换方向时采用了更巧妙的方法。
+<span id="方法一-模拟【推荐】"></span><span id="方法二-按层模拟"></span><span id="方法二-暴力求解"></span>
+
+::: code-tabs
+
+@tab 模拟（推荐）
 
 ```js
 var spiralOrder = function (matrix) {
@@ -55,9 +61,7 @@ var spiralOrder = function (matrix) {
 };
 ```
 
-### 方法二：按层模拟
-
-先遍历最外一圈，再依次向内遍历
+@tab 按层模拟
 
 ```js
 var spiralOrder = function (matrix) {
@@ -98,9 +102,7 @@ var spiralOrder = function (matrix) {
 };
 ```
 
-### 方法二：暴力求解
-
-自己写的
+@tab 暴力求解
 
 ```js
 /**
@@ -185,3 +187,5 @@ var spiralOrder = function (matrix) {
     return res;
 };
 ```
+
+:::

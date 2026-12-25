@@ -3,12 +3,12 @@ export default {
     '/webgl-programming-guide/examples/': [
         {
             text: 'WebGL 编程指南',
-            collapsable: false,
+            collapsible: false,
             children: ['book'],
         },
         {
             text: '第 2 章：WebGL 入门',
-            collapsable: false,
+            collapsible: false,
             prefix: 'ch02/',
             children: [
                 'drawing-rectangle',
@@ -21,7 +21,7 @@ export default {
         },
         {
             text: '第 3 章：绘制和变换三角形',
-            collapsable: false,
+            collapsible: false,
             prefix: 'ch03/',
             children: [
                 'multi-points',
@@ -34,7 +34,7 @@ export default {
         },
         {
             text: '第 4 章：高级变化与动画基础',
-            collapsable: false,
+            collapsible: false,
             prefix: 'ch04/',
             children: [
                 'rotated-triangle-matrix4',
@@ -46,7 +46,7 @@ export default {
         },
         {
             text: '第 5 章：颜色与纹理',
-            collapsable: false,
+            collapsible: false,
             prefix: 'ch05/',
             children: [
                 'multi-attribute-size',
@@ -61,7 +61,7 @@ export default {
         },
         {
             text: '第 7 章：进入三维世界',
-            collapsable: false,
+            collapsible: false,
             prefix: 'ch07/',
             children: [
                 'look-at-triangles',
@@ -81,13 +81,13 @@ export default {
         },
         {
             text: '附录',
-            collapsable: false,
+            collapsible: false,
             prefix: 'appendix/',
             children: ['matrix'],
         },
         {
             text: 'lib 里的文件',
-            collapsable: false,
+            collapsible: false,
             prefix: 'lib/',
             children: ['webgl-utils', 'webgl-debug', 'cuon-matrix', 'cuon-utils'],
         },

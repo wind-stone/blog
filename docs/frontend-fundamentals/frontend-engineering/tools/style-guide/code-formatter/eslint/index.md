@@ -32,7 +32,7 @@ Reference: [Configuring Rules](http://eslint.cn/docs/user-guide/configuring#conf
 
 ### 与 Prettier 的集成
 
-[Prettier 与 ESLint 的集成](./prettier-eslint.md)
+[Prettier 与 ESLint 的集成](./eslint-prettier.md)
 
 ## 集成
 

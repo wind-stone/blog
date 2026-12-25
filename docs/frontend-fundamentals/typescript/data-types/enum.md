@@ -4,6 +4,12 @@
 
 ## 编译后为对象
 
+当枚举类型作为值使用时，会被编译到产出文件里，且枚举会被编译为 JavaScript 对象。
+
+::: code-tabs
+
+@tab TypeScript
+
 ```ts
 // define an enum
 enum Speed {
@@ -17,7 +23,7 @@ enum Speed {
 console.log( 'Speed =>', Speed );
 ```
 
-当枚举类型作为值使用时，会被编译到产出文件里，且枚举会被编译为 JavaScript 对象。
+@tab 编译后的 JavaScript
 
 ```js
 // define an enum
@@ -29,6 +35,8 @@ var Speed;
 })(Speed || (Speed = {}));
 console.log(Speed);
 ```
+
+:::
 
 ```js
 // Speed 的打印结果
@@ -50,6 +58,10 @@ console.log(Speed);
 
 上一步中我们发现枚举最终会编译为 JavaScript 对象。
 
+::: code-tabs
+
+@tab TypeScript
+
 ```ts
 // enum-non-const.ts
 // define a non-constant enum
@@ -69,7 +81,7 @@ let racer = {
 console.log( 'racer =>', racer );
 ```
 
-可以发现，编译前`racer.speed`的值为`Speed.MEDIUM`表达式，编译后的`racer.speed`的值依然是`Speed.MEDIUM`表达式。
+@tab 编译后的 JavaScript
 
 ```js
 // enum-non-const.js
@@ -87,7 +99,15 @@ var racer = {
 };
 ```
 
+:::
+
+可以发现，编译前`racer.speed`的值为`Speed.MEDIUM`表达式，编译后的`racer.speed`的值依然是`Speed.MEDIUM`表达式。
+
 若是不想让枚举编译到产出里而是让枚举值内联到产出里，可以在枚举声明前添加`const`关键字。
+
+::: code-tabs
+
+@tab TypeScript
 
 ```ts
 // enum-const.ts
@@ -111,7 +131,7 @@ console.log( 'racer =>', racer );
 // console.log( "Speed => ", Speed );
 ```
 
-此时，由于我们在枚举声明之前添加了`const`关键字，编译后`racer.speed`获得了字面量值`medium`，而不是`Speed.MEDIUM`，而且产出里也没有`Speed`对象。
+@tab 编译后的 JavaScript
 
 ```js
 // enum-const.js
@@ -123,6 +143,10 @@ var racer = {
 // log `racer` object
 console.log('racer =>', racer);
 ```
+
+:::
+
+此时，由于我们在枚举声明之前添加了`const`关键字，编译后`racer.speed`获得了字面量值`medium`，而不是`Speed.MEDIUM`，而且产出里也没有`Speed`对象。
 
 ## 计算成员
 

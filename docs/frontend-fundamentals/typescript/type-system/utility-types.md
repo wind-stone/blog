@@ -1,5 +1,6 @@
 ---
-sidebarDepth: 1
+toc:
+    levels: [2, 3]
 ---
 
 # 内置工具类型

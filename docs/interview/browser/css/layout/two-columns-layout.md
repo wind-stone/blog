@@ -29,7 +29,9 @@
 
 参考答案：
 
-1、flex 实现
+::: code-tabs
+
+@tab Flex
 
 ```css
 img {
@@ -48,7 +50,7 @@ p {
 }
 ```
 
-2、float 实现
+@tab Float
 
 ```css
 img {
@@ -66,4 +68,6 @@ p {
     margin-left: 110px; // 新增
 }
 ```
+
+:::
 

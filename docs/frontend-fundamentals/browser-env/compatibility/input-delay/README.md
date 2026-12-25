@@ -16,6 +16,10 @@ UIWebView 环境下，如果 input 标签不在视口范围内，当该 input �
 
 ![滴滴方块输入框](./images/square-input.png)
 
+::: code-tabs
+
+@tab HTML
+
 ```html
 <div class="input-wrapper">
   <div class="hidden-input-ctn">
@@ -29,6 +33,8 @@ UIWebView 环境下，如果 input 标签不在视口范围内，当该 input �
   </div>
 </div>
 ```
+
+@tab CSS
 
 ```css
 <style>
@@ -70,6 +76,8 @@ UIWebView 环境下，如果 input 标签不在视口范围内，当该 input �
 </style>
 ```
 
+@tab JavaScript
+
 ```js
 <script>
   var inputWrapper = document.querySelector('.input-wrapper')
@@ -88,6 +96,8 @@ UIWebView 环境下，如果 input 标签不在视口范围内，当该 input �
   }, false)
 </script>
 ```
+
+:::
 
 滴滴的密码/图形验证码采取的是如下图所示的输入框，采取四个方框来替代传统的 input 输入框，其实现逻辑大概是上面这样的。（请忽略方框高亮，demo 里没有实现）
 

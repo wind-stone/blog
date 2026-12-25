@@ -7,12 +7,40 @@
 
 ## AC 代码
 
-### 方式一：两次二分搜索（不推荐）
+::: code-tabs
 
-复杂度分析
+@tab 一次二分
 
-- 时间复杂度：O(logm+logn)=O(logmn)，其中 m 和 n 分别是矩阵的行数和列数。
-- 空间复杂度：O(1)。
+```js
+/**
+ * @param {number[][]} matrix
+ * @param {number} target
+ * @return {boolean}
+ */
+var searchMatrix = function (matrix, target) {
+    const rowCount = matrix.length; // 行的数量
+    const columnCount = matrix[0].length; // 列的数量
+
+    let left = 0;
+    let right = rowCount * columnCount - 1;
+
+    while (left <= right) {
+        const middle = Math.floor((left + right) / 2);
+        const middleValue = matrix[Math.floor(middle / columnCount)][middle % columnCount];
+
+        if (target > middleValue) {
+            left = middle + 1;
+        } else if (target < middleValue) {
+            right = middle - 1;
+        } else {
+            return true;
+        }
+    }
+    return false;
+};
+```
+
+@tab 两次二分（不推荐）
 
 ```js
 // 二分搜索相等的值
@@ -91,6 +119,15 @@ var searchMatrix = function (matrix, target) {
 };
 ```
 
+:::
+
+### 方式一：两次二分搜索（不推荐）
+
+复杂度分析
+
+- 时间复杂度：O(logm+logn)=O(logmn)，其中 m 和 n 分别是矩阵的行数和列数。
+- 空间复杂度：O(1)。
+
 ### 方式二：一次二分搜索
 
 思路
@@ -102,34 +139,5 @@ var searchMatrix = function (matrix, target) {
 
 - 时间复杂度：O(logmn)，其中 m 和 n 分别是矩阵的行数和列数。
 - 空间复杂度：O(1)。
-
-```js
-/**
- * @param {number[][]} matrix
- * @param {number} target
- * @return {boolean}
- */
-var searchMatrix = function (matrix, target) {
-    const rowCount = matrix.length; // 行的数量
-    const columnCount = matrix[0].length; // 列的数量
-
-    let left = 0;
-    let right = rowCount * columnCount - 1;
-
-    while (left <= right) {
-        const middle = Math.floor((left + right) / 2);
-        const middleValue = matrix[Math.floor(middle / columnCount)][middle % columnCount];
-
-        if (target > middleValue) {
-            left = middle + 1;
-        } else if (target < middleValue) {
-            right = middle - 1;
-        } else {
-            return true;
-        }
-    }
-    return false;
-};
-```
 
 ### 其他方案见题解
