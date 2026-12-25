@@ -27,7 +27,15 @@ export default defineUserConfig({
             hostname: 'https://blog.windstone.work',
             logo: '/images/logo.png',
             navbar,
+            navbarLayout: {
+                start: ['Brand'],
+                center: ['Links'],
+                end: ['Language', 'Repo', 'WindEffect', 'Outlook', 'Search'],
+            },
             sidebar,
+            locales: {
+                '/': { metaLocales: { toc: '本篇目录', prev: '上一篇', next: '下一篇', print: '打印' } },
+            },
             lastUpdated: false,
             contributors: false,
             markdown: {
@@ -90,7 +98,9 @@ export default defineUserConfig({
     ),
 
     alias: {
+        '@theme-hope/components/base/PageTitle': path.resolve(__dirname, './theme/WindPageTitle.vue'),
         '@theme-hope/components/info/DateInfo': path.resolve(__dirname, './theme/DateInfo.vue'),
+        '@theme-hope/components/appearance/ColorModeSwitch': path.resolve(__dirname, './theme/SiteColorMode.vue'),
     },
 
     // 开发配置项
